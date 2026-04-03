@@ -1,0 +1,53 @@
+@using BaseCustomMvc.Application.Features.V1.Products.Models
+@model ProductResponse
+
+@{
+    ViewData["Title"] = Model?.Name ?? "Product Details";
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index">Products</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">@Model?.Name</li>
+        </ol>
+    </nav>
+
+    @if (Model != null)
+    {
+        <div class="card">
+            <div class="card-header">
+                <h2>@Model.Name</h2>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Description</dt>
+                    <dd class="col-sm-9">@(Model.Description ?? "No description available")</dd>
+
+                    <dt class="col-sm-3">Price</dt>
+                    <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+                    <dt class="col-sm-3">Created On</dt>
+                    <dd class="col-sm-9">@Model.CreatedOn.ToString("f")</dd>
+
+                    @if (Model.LastModifiedOn.HasValue)
+                    {
+                        <dt class="col-sm-3">Last Modified</dt>
+                        <dd class="col-sm-9">@Model.LastModifiedOn.Value.ToString("f")</dd>
+                    }
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Product not found.
+        </div>
+    }
+</div>

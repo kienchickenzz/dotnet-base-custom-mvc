@@ -3,12 +3,14 @@ using BaseCustomMvc.Persistence;
 using BaseCustomMvc.Persistence.Initialization;
 
 using BaseCustomMvc.Web.Extensions;
+using BaseCustomMvc.Web.Infrastructure.Mvc;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+// MVC with Feature Folder pattern for Areas
+builder.Services.AddFeatureFoldersMvc("BaseCustomMvc.Web");
 
 builder.Services.AddHttpContextAccessor();
 
@@ -38,6 +40,12 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+// Area routes: /customer/product/index -> Areas/Customer/Features/Product/Controllers/ProductController.Index()
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
+// Default routes for non-area controllers
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

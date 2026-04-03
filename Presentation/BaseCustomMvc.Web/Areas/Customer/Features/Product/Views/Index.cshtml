@@ -1,0 +1,64 @@
+@using BaseCustomMvc.Application.Common.Models
+@using BaseCustomMvc.Application.Features.V1.Products.Models
+@model PaginationResponse<ProductResponse>
+
+@{
+    ViewData[index: "Title"] = "Products";
+}
+
+<div class="container">
+    <h1 class="mb-4">Products</h1>
+
+    <div class="row">
+        @if (Model?.Data != null && Model.Data.Any())
+        {
+            @foreach (ProductResponse product in Model.Data)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text text-muted">@product.Description</p>
+                            <p class="card-text">
+                                <strong>Price:</strong> @product.Price.ToString("C")
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-primary btn-sm">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No products found.
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model != null && Model.TotalPages > 1)
+    {
+        <nav aria-label="Product pagination">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)">Previous</a>
+                </li>
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                    </li>
+                }
+                <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)">Next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
