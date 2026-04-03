@@ -1,0 +1,17 @@
+namespace BaseCustomMvc.Application.Common.Messaging;
+
+using MediatR;
+
+using BaseCustomMvc.Domain.Primitives;
+
+
+public interface ICommandHandler<TCommand> : IRequestHandler<TCommand, Result>
+    where TCommand : ICommand
+{
+}
+
+public interface ICommandHandler<TCommand, TResponse>
+    : IRequestHandler<TCommand, Result<TResponse>>
+    where TCommand : ICommand<TResponse>
+{
+}

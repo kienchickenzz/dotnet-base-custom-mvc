@@ -1,0 +1,12 @@
+<Solution>
+    <Folder Name="/Core/">
+        <Project Path="Core/BaseCustomMvc.Application/BaseCustomMvc.Application.csproj" />
+        <Project Path="Core/BaseCustomMvc.Domain/BaseCustomMvc.Domain.csproj" />
+    </Folder>
+    <Folder Name="/Infrastructure/">
+        <Project Path="Infrastructure/BaseCustomMvc.Persistence/BaseCustomMvc.Persistence.csproj" />
+    </Folder>
+    <Folder Name="/Presentation/">
+        <Project Path="Presentation/BaseCustomMvc.Web/BaseCustomMvc.Web.csproj" />
+    </Folder>
+</Solution>
